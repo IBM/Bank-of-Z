@@ -43,9 +43,7 @@ The contribution will be reviewed by a repository maintainer. Address review fee
 
 ## Testing and Validation
 
-Run the available tests and checks before submitting your PR. Include details of the checks you ran in your PR description.
-
-The Bank of Z test suite is not yet available. Update this section when the test suite is introduced.
+All changes must be thoroughly tested manually, in addition to running any available test suites, before submitting your a PR.
 
 ## Keep Contributions Organized
 

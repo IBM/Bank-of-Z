@@ -31,24 +31,24 @@ If your organization restricts which extensions can be installed, ask your admin
 
 ### Extensions
 
-| Extension | Extension ID | Description |
-|-----------|--------------|-------------|
-| Zowe Explorer | `Zowe.vscode-extension-for-zowe` | Access z/OS data sets, USS files, and jobs. |
-| Zowe CICS Explorer | `Zowe.cics-extension-for-zowe` | Browse and manage CICS resources. |
-| IBM Z Open Editor | `IBM.zopeneditor` | Language support for COBOL, PL/I, HLASM, and JCL. |
-| IBM Z Open Debug | `IBM.zopendebug` | Debug z/OS applications. |
-| IBM Compiled Code Coverage | `IBM.compiledcodecoverage` | Code coverage for compiled z/OS programs. |
-| IBM CICS Interdependency Analyzer Extension for Zowe Explorer | `IBM.cics-ia-extension-for-zowe` | CICS application and resource analysis. |
-| IBM IMS Explorer for VS Code | `IBM.ims-explorer-for-vscode` | IMS application development support. |
-| IBM Db2 for z/OS Developer Extension | `IBM.db2forzosdeveloperextension` | Db2 development and SQL tooling. |
-| IBM z/OS Connect development tools | `IBM.ibm-zosconnect` | API development and management for z/OS Connect. |
-| IBM TAZ Early Development Testing | `IBM.taz-edt-extension` | Test automation and early development testing. |
+| Extension | Extension ID | Description | VS Code Marketplace | Open VSX | VSIX |
+|-----------|--------------|-------------|---------------------|----------|------|
+| Zowe Explorer | `Zowe.vscode-extension-for-zowe` | Access z/OS data sets, USS files, and jobs. | [Link](https://marketplace.visualstudio.com/items?itemName=Zowe.vscode-extension-for-zowe) | [Link](https://open-vsx.org/extension/Zowe/vscode-extension-for-zowe) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/Zowe/vsextensions/vscode-extension-for-zowe/latest/vspackage) |
+| Zowe CICS Explorer | `Zowe.cics-extension-for-zowe` | Browse and manage CICS resources. | [Link](https://marketplace.visualstudio.com/items?itemName=Zowe.cics-extension-for-zowe) | [Link](https://open-vsx.org/extension/Zowe/cics-extension-for-zowe) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/Zowe/vsextensions/cics-extension-for-zowe/latest/vspackage) |
+| IBM Z Open Editor | `IBM.zopeneditor` | Language support for COBOL, PL/I, HLASM, and JCL. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.zopeneditor) | [Link](https://open-vsx.org/extension/IBM/zopeneditor) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/zopeneditor/latest/vspackage) |
+| IBM Z Open Debug | `IBM.zopendebug` | Debug z/OS applications. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.zopendebug) | [Link](https://open-vsx.org/extension/IBM/zopendebug) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/zopendebug/latest/vspackage) |
+| IBM Compiled Code Coverage | `IBM.compiledcodecoverage` | Code coverage for compiled z/OS programs. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.compiledcodecoverage) | [Link](https://open-vsx.org/extension/IBM/compiledcodecoverage) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/compiledcodecoverage/latest/vspackage) |
+| IBM CICS Interdependency Analyzer Extension for Zowe Explorer | `IBM.cics-ia-extension-for-zowe` | CICS application and resource analysis. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.cics-ia-extension-for-zowe) | N/A | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/cics-ia-extension-for-zowe/latest/vspackage) |
+| IBM IMS Explorer for VS Code | `IBM.ims-explorer-for-vscode` | IMS application development support. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.ims-explorer-for-vscode) | [Link](https://open-vsx.org/extension/IBM/ims-explorer-for-vscode) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/ims-explorer-for-vscode/latest/vspackage) |
+| IBM Db2 for z/OS Developer Extension | `IBM.db2forzosdeveloperextension` | Db2 development and SQL tooling. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.db2forzosdeveloperextension) | [Link](https://open-vsx.org/extension/IBM/db2forzosdeveloperextension) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/db2forzosdeveloperextension/latest/vspackage) |
+| IBM z/OS Connect development tools | `IBM.ibm-zosconnect` | API development and management for z/OS Connect. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.ibm-zosconnect) | N/A | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/ibm-zosconnect/latest/vspackage) |
+| IBM TAZ Early Development Testing | `IBM.taz-edt-extension` | Test automation and early development testing. | [Link](https://marketplace.visualstudio.com/items?itemName=IBM.taz-edt-extension) | [Link](https://open-vsx.org/extension/IBM/taz-edt-extension) | [Link](https://marketplace.visualstudio.com/_apis/public/gallery/publishers/IBM/vsextensions/taz-edt-extension/latest/vspackage) |
 
 The IBM Developer for z/OS Enterprise Edition (IDzEE) Extension Pack members (Z Open Editor, Z Open Debug, and Compiled Code Coverage) are listed individually rather than as the pack.
 
 **Note:** For IBM MQ there is no IBM extension in the VS Code Marketplace. See the [IBM MQ Console extension](https://community.ibm.com/community/user/blogs/dorothy-quincy/2026/05/08/ibm-mq-console-extension) available from the `ibm-messaging` GitHub group.
 
-**Note:** Not every extension is published to every marketplace. For example, the IBM CICS Interdependency Analyzer, IBM IMS Explorer, and IBM z/OS Connect extensions might not be available in Open VSX. If you use IBM Bob Premium Package for Z and an extension is unavailable in your marketplace, install it manually from a VSIX file.
+**Note:** Not every extension is published to every marketplace. For example, the IBM CICS Interdependency Analyzer and IBM z/OS Connect extensions are not available in Open VSX. If you use IBM Bob Premium Package for Z and an extension is unavailable in your marketplace, install it manually from a VSIX file.
 
 ## Install an extension manually
 

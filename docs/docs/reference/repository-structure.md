@@ -13,8 +13,7 @@ The Bank of Z repository contains the application source, setup automation, buil
 |-----------------|-------------|
 | `src/` | Application source code — COBOL, BMS, IMS, z/OS Connect APIs, and the web frontend |
 | `.setup/` | All scripts and assets for provisioning, building, and deploying Bank of Z |
-| `.vscode/` | Workspace task definitions for running setup and pipeline scripts |
-| `scripts/` | Utility scripts for downloading and installing IDE extensions |
+| `.vscode/` | Workspace task definitions for running setup and pipeline scripts, and the recommended IDE extensions in `extensions.json` |
 | `docs/` | Bank of Z documentation |
 | `zcodescan/` | ZCodeScan configuration for static analysis |
 | `dbb-app.yaml` | DBB application descriptor |
@@ -59,18 +58,6 @@ The Bank of Z repository contains the application source, setup automation, buil
 | `.setup/tasks/` | Individual task scripts for DBB build, Wazi Deploy, and ZCodeScan |
 | `.setup/setup/` | Individual setup stage scripts (Db2, CICS, IMS, MQ, z/OS Connect, frontend) |
 | `.setup/lib/` | Shared shell library functions used by the orchestration scripts |
-
----
-
-## IDE Extension scripts (`scripts/`)
-
-| Script | Description |
-|--------|-------------|
-| `download-vsix.js` | Downloads the required IDE extension VSIX packages |
-| `install-bobide-vsix.js` | Installs downloaded VSIX packages into IBM Bob Premium Package for Z |
-| `install-vscode-vsix.js` | Installs downloaded VSIX packages into VS Code |
-
-See [`scripts/README.md`](../../../scripts/README.md) for usage instructions.
 
 ---
 

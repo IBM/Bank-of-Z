@@ -1,5 +1,5 @@
 {
-  // Mirrors the extensions installed by scripts/setup-vscode.js and scripts/setup-bobide.js.
+  // Required extensions for Bank of Z. See docs/docs/installation-and-setup/local-tools/ide-setup.md.
   // The IDzEE Extension Pack members (Z Open Editor, Z Open Debug, Compiled Code Coverage)
   // are listed individually rather than via the pack.
   "recommendations": [

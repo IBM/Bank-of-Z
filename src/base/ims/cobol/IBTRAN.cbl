@@ -207,11 +207,6 @@
        LINKAGE SECTION.
        COPY JNI.
 
-       01  IOPCBA POINTER.
-       01  DBPCB1 POINTER.
-       01  DBPCB2 POINTER.
-       01  DBPCB3 POINTER.
-
       ******************************************************************
       *I/O PCB
       ******************************************************************
@@ -227,10 +222,38 @@
            05  MOD             PIC  X(08).
 
       ******************************************************************
-      *DATABASE PCB
+      *DATABASE PCBS (ONE PER PSB PCB, IN PSB ORDER)
       ******************************************************************
 
-       01  DBPCB.
+       01  ACCTPCB.
+           05  DBDNAME         PIC  X(08).
+           05  SEGLEVEL        PIC  X(02).
+           05  DBSTAT          PIC  X(02).
+           05  PROCOPTS        PIC  X(04).
+           05  FILLER          PIC  9(08) COMP.
+           05  SEGNAMFB        PIC  X(08).
+           05  LENKEY          PIC  9(08) COMP.
+           05  SENSSSEGS       PIC  9(08) COMP.
+           05  KEYFB           PIC  X(20).
+           05  FILLER REDEFINES KEYFB.
+               07  KEYFB1      PIC  X(9).
+               07  FILLER      PIC  X(11).
+
+       01  CUSAPCB.
+           05  DBDNAME         PIC  X(08).
+           05  SEGLEVEL        PIC  X(02).
+           05  DBSTAT          PIC  X(02).
+           05  PROCOPTS        PIC  X(04).
+           05  FILLER          PIC  9(08) COMP.
+           05  SEGNAMFB        PIC  X(08).
+           05  LENKEY          PIC  9(08) COMP.
+           05  SENSSSEGS       PIC  9(08) COMP.
+           05  KEYFB           PIC  X(20).
+           05  FILLER REDEFINES KEYFB.
+               07  KEYFB1      PIC  X(9).
+               07  FILLER      PIC  X(11).
+
+       01  HISTPCB.
            05  DBDNAME         PIC  X(08).
            05  SEGLEVEL        PIC  X(02).
            05  DBSTAT          PIC  X(02).
@@ -246,13 +269,12 @@
 
        PROCEDURE DIVISION
       *      ENTRY "DLITCBL"
-             USING  IOPCBA, DBPCB1, DBPCB2, DBPCB3.
+             USING  LTERMPCB, ACCTPCB, CUSAPCB, HISTPCB.
 
        BEGIN.
 
            MOVE 'N' to JAVA-PRIMED.
            MOVE 0 TO TERM-IO.
-           SET ADDRESS OF LTERMPCB TO ADDRESS OF IOPCBA.
            PERFORM WITH TEST BEFORE UNTIL TERM-IO = 1
             DISPLAY 'IBTRAN: CALL GU'
               CALL 'CBLTDLI' USING GU, LTERMPCB, INPUT-AREA
@@ -297,15 +319,14 @@
            ELSE
       * RETRIEVE NEXT TRANSACTION ID
              COMPUTE ACCID = FUNCTION NUMVAL ( IN-ACCID )
-             SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB1
              CALL 'CBLTDLI'
-               USING GHU, DBPCB, ACCOUNT-SEG, ACCOUNT-SSA1
-             DISPLAY 'ACCT-ACT: GHU DBSTAT=' DBSTAT
-             IF DBSTAT NOT = SPACES
-               IF DBSTAT = GB OR DBSTAT = GE
+               USING GHU, ACCTPCB, ACCOUNT-SEG, ACCOUNT-SSA1
+             DISPLAY 'ACCT-ACT: GHU DBSTAT=' DBSTAT OF ACCTPCB
+             IF DBSTAT OF ACCTPCB NOT = SPACES
+               IF DBSTAT OF ACCTPCB = GB OR DBSTAT OF ACCTPCB = GE
                  MOVE NOACCOUNT TO MSG-OUT
                ELSE
-                 MOVE DBSTAT TO SC
+                 MOVE DBSTAT OF ACCTPCB TO SC
                  MOVE BAD-STATUS TO MSG-OUT
                END-IF
              ELSE
@@ -354,20 +375,18 @@
                END-IF
 
                DISPLAY 'SAVE HISTORY TO IMS'
-               SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB3
                CALL "CBLTDLI"
-                 USING ISRT, DBPCB, HISTORY-SEG, HISTORY-SSA1
-               IF DBSTAT NOT = SPACES
-                 DISPLAY 'BAD STATUS CODE: ' DBSTAT
+                 USING ISRT, HISTPCB, HISTORY-SEG, HISTORY-SSA1
+               IF DBSTAT OF HISTPCB NOT = SPACES
+                 DISPLAY 'BAD STATUS CODE: ' DBSTAT OF HISTPCB
                  MOVE 1 TO TERM-IO
                END-IF
 
-               SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB1
                CALL "CBLTDLI"
-                 USING REPL, DBPCB, ACCOUNT-SEG
+                 USING REPL, ACCTPCB, ACCOUNT-SEG
 
-               IF DBSTAT NOT = SPACES
-                 MOVE DBSTAT TO SC
+               IF DBSTAT OF ACCTPCB NOT = SPACES
+                 MOVE DBSTAT OF ACCTPCB TO SC
                  MOVE BAD-STATUS TO MSG-OUT
                  DISPLAY "Bad status code: " SC
                END-IF
@@ -390,39 +409,37 @@
            COMPUTE CA-CUSTID = FUNCTION NUMVAL ( IN-CUSTID ).
            COMPUTE TOTAL-ACCS = 0.
            PERFORM WITH TEST AFTER UNTIL TERM-LOOP = 1
-             SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB2
              CALL 'CBLTDLI'
-               USING NEXT-CALL, DBPCB, CUSTACCS-SEG, CUSTACCS-SSA2
-             IF DBSTAT = SPACES
+               USING NEXT-CALL, CUSAPCB, CUSTACCS-SEG, CUSTACCS-SSA2
+             IF DBSTAT OF CUSAPCB = SPACES
       *        ISSUE CALL TO ACCOUNT-SEG
                MOVE ACCID-CA TO ACCID
-               SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB1
                CALL 'CBLTDLI'
-                 USING GHU, DBPCB, ACCOUNT-SEG, ACCOUNT-SSA1
-               IF DBSTAT = SPACES
+                 USING GHU, ACCTPCB, ACCOUNT-SEG, ACCOUNT-SSA1
+               IF DBSTAT OF ACCTPCB = SPACES
                  COMPUTE TOTAL-ACCS = TOTAL-ACCS + 1
                  MOVE BALANCE-ACC TO BALANCE-AS(TOTAL-ACCS)
                  MOVE ACCTYPE-ACC TO ACCTYPE-AS(TOTAL-ACCS)
                  MOVE ACCID-ACC TO ACCID-AS(TOTAL-ACCS)
                ELSE
                  MOVE 1 TO TERM-LOOP
-                 IF DBSTAT = GB OR DBSTAT = GE
+                 IF DBSTAT OF ACCTPCB = GB OR DBSTAT OF ACCTPCB = GE
                    IF TOTAL-ACCS < 1
                      MOVE NOACCOUNT TO MSG-OUT
                    END-IF
                  ELSE
-                   MOVE DBSTAT TO SC
+                   MOVE DBSTAT OF ACCTPCB TO SC
                    MOVE BAD-STATUS TO MSG-OUT
                  END-IF
                END-IF
              ELSE
                MOVE 1 TO TERM-LOOP
-               IF DBSTAT = GB OR DBSTAT = GE
+               IF DBSTAT OF CUSAPCB = GB OR DBSTAT OF CUSAPCB = GE
                  IF TOTAL-ACCS < 1
                    MOVE NOCUSTOMER TO MSG-OUT
                  END-IF
                ELSE
-                 MOVE DBSTAT TO SC
+                 MOVE DBSTAT OF CUSAPCB TO SC
                  MOVE BAD-STATUS TO MSG-OUT
                END-IF
              END-IF

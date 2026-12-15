@@ -133,10 +133,6 @@
 
        LINKAGE SECTION.
 
-       01  IOPCBA POINTER.
-       01  DBPCB1 POINTER.
-       01  DBPCB2 POINTER.
-
       ******************************************************************
       *I/O PCB
       ******************************************************************
@@ -152,10 +148,24 @@
            05  MOD             PIC  X(08).
 
       ******************************************************************
-      *DATABASE PCB
+      *DATABASE PCBS (ONE PER PSB PCB, IN PSB ORDER)
       ******************************************************************
 
-       01  DBPCB.
+       01  ACCTPCB.
+           05  DBDNAME         PIC  X(08).
+           05  SEGLEVEL        PIC  X(02).
+           05  DBSTAT          PIC  X(02).
+           05  PROCOPTS        PIC  X(04).
+           05  FILLER          PIC  9(08) COMP.
+           05  SEGNAMFB        PIC  X(08).
+           05  LENKEY          PIC  9(08) COMP.
+           05  SENSSSEGS       PIC  9(08) COMP.
+           05  KEYFB           PIC  X(20).
+           05  FILLER REDEFINES KEYFB.
+               07  KEYFB1      PIC  X(9).
+               07  FILLER      PIC  X(11).
+
+       01  CUSAPCB.
            05  DBDNAME         PIC  X(08).
            05  SEGLEVEL        PIC  X(02).
            05  DBSTAT          PIC  X(02).
@@ -171,13 +181,12 @@
 
        PROCEDURE DIVISION.
              ENTRY "DLITCBL"
-             USING  IOPCBA, DBPCB1, DBPCB2.
+             USING  LTERMPCB, ACCTPCB, CUSAPCB.
 
        BEGIN.
 
            DISPLAY 'IBACSUM ENTERS.... 7/30 3:02 AM '.
            MOVE 0 TO TERM-IO.
-           SET ADDRESS OF LTERMPCB TO ADDRESS OF IOPCBA.
            PERFORM WITH TEST BEFORE UNTIL TERM-IO = 1
               CALL 'CBLTDLI' USING GU, LTERMPCB, INPUT-AREA
               IF TPSTAT  = '  ' OR TPSTAT = MESSAGE-EXIST
@@ -208,16 +217,14 @@
            COMPUTE CA-CUSTID = FUNCTION NUMVAL ( IN-CUSTID ).
            COMPUTE TOTAL-ACCS = 0.
            PERFORM WITH TEST AFTER UNTIL TERM-LOOP = 1
-             SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB2
              CALL 'CBLTDLI'
-               USING NEXT-CALL, DBPCB, CUSTACCS-SEG, CUSTACCS-SSA2
-             IF DBSTAT = SPACES
+               USING NEXT-CALL, CUSAPCB, CUSTACCS-SEG, CUSTACCS-SSA2
+             IF DBSTAT OF CUSAPCB = SPACES
       *        ISSUE CALL TO ACCOUNT-SEG
                MOVE ACCID-CA TO ACCID
-               SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB1
                CALL 'CBLTDLI'
-                 USING GHU, DBPCB, ACCOUNT-SEG, ACCOUNT-SSA1
-               IF DBSTAT = SPACES
+                 USING GHU, ACCTPCB, ACCOUNT-SEG, ACCOUNT-SSA1
+               IF DBSTAT OF ACCTPCB = SPACES
                  COMPUTE TOTAL-ACCS = TOTAL-ACCS + 1
                  DISPLAY 'TOTAL-ACCS =' TOTAL-ACCS
       *          PERFORM RULES-CHECK THRU RULES-CHECK-END
@@ -233,23 +240,23 @@
                  DISPLAY 'ACCID-ACC = ' ACCID-ACC
                ELSE
                  MOVE 1 TO TERM-LOOP
-                 IF DBSTAT = GB OR DBSTAT = GE
+                 IF DBSTAT OF ACCTPCB = GB OR DBSTAT OF ACCTPCB = GE
                    IF TOTAL-ACCS < 1
                      MOVE NOACCOUNT TO MSG-OUT
                    END-IF
                  ELSE
-                   MOVE DBSTAT TO SC
+                   MOVE DBSTAT OF ACCTPCB TO SC
                    MOVE BAD-STATUS TO MSG-OUT
                  END-IF
                END-IF
              ELSE
                MOVE 1 TO TERM-LOOP
-               IF DBSTAT = GB OR DBSTAT = GE
+               IF DBSTAT OF CUSAPCB = GB OR DBSTAT OF CUSAPCB = GE
                  IF TOTAL-ACCS < 1
                    MOVE NOCUSTOMER TO MSG-OUT
                  END-IF
                ELSE
-                 MOVE DBSTAT TO SC
+                 MOVE DBSTAT OF CUSAPCB TO SC
                  MOVE BAD-STATUS TO MSG-OUT
                END-IF
              END-IF

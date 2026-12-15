@@ -131,9 +131,6 @@
 
        LINKAGE SECTION.
 
-       01  IOPCBA POINTER.
-       01  DBPCB1 POINTER.
-
       ******************************************************************
       *I/O PCB
       ******************************************************************
@@ -168,12 +165,11 @@
 
        PROCEDURE DIVISION.
              ENTRY "DLITCBL"
-             USING  IOPCBA, DBPCB1.
+             USING  LTERMPCB, DBPCB.
 
        BEGIN.
            DISPLAY '*** IBSCUDAT: PROGRAM STARTED ***'.
            MOVE 0 TO TERM-IO.
-           SET ADDRESS OF LTERMPCB TO ADDRESS OF IOPCBA.
            DISPLAY '*** IBSCUDAT: ENTERING MESSAGE LOOP ***'.
            PERFORM WITH TEST BEFORE UNTIL TERM-IO = 1
               DISPLAY '*** IBSCUDAT: CALLING GU FOR INPUT MESSAGE ***'
@@ -218,7 +214,6 @@
            MOVE ZEROS TO OUTPUT-AREA.
            MOVE CUSTID-IN TO CUSTID.
            DISPLAY '*** SET-CUSTOMER-DATA: CUSTID = ' CUSTID.
-           SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB1.
            DISPLAY '*** SET-CUSTOMER-DATA: CALLING GHU ***'.
            CALL 'CBLTDLI'
              USING GHU, DBPCB, CUSTOMER-SEG, CUSTOMER-SSA1.

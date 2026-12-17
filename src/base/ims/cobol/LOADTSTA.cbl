@@ -79,16 +79,13 @@
 
        LINKAGE SECTION.
 
-       01  IOPCBA POINTER.
-       01  DBPCB1 POINTER.
-       01  DBPCB2 POINTER.
-       01  DBPCB3 POINTER.
-       01  DBPCB4 POINTER.
-       01  DBPCB5 POINTER.
-       01  DBPCB6 POINTER.
-       01  DBPCB7 POINTER.
-       01  DBPCB8 POINTER.
-       01  DBPCB9 POINTER.
+      * Positional placeholders for the PCBs that precede DBPCB
+       01  DBPCB1 PIC X.
+       01  DBPCB2 PIC X.
+       01  DBPCB3 PIC X.
+       01  DBPCB4 PIC X.
+       01  DBPCB5 PIC X.
+       01  DBPCB6 PIC X.
 
       ******************************************************************
       *I/O PCB
@@ -124,11 +121,10 @@
 
        PROCEDURE DIVISION.
              ENTRY "DLITCBL"
-             USING  DBPCB1, DBPCB2, DBPCB3, DBPCB4, DBPCB5,
-                    DBPCB6, DBPCB7, DBPCB8, DBPCB9.
+             USING  DBPCB1, DBPCB2, DBPCB3, DBPCB4, DBPCB5, DBPCB6,
+                    DBPCB.
 
        BEGIN.
-           SET ADDRESS OF DBPCB TO ADDRESS OF DBPCB7.
            DISPLAY 'DBPCB: ' DBPCB.
 
            OPEN INPUT  TSTAIN-FILE.

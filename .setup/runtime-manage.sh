@@ -535,7 +535,7 @@ verify_ims() {
 
     # Check if IMS Connect port is listening
     print_info "Checking if IMS Connect port ${IMS_PORT} is listening..."
-    if netstat -a 2>/dev/null | grep ":${IMS_PORT}.*LISTEN" >/dev/null 2>&1; then
+    if /bin/netstat -a 2>/dev/null | grep "\.${IMS_PORT}.*Listen" >/dev/null 2>&1; then
         print_success "IMS Connect is listening on port ${IMS_PORT}"
     else
         print_warning "Port ${IMS_PORT} status could not be verified (not listening)"
